@@ -5,7 +5,7 @@ const MESSAGES: { icon: LucideIcon; text: string }[] = [
   ...(isBlackFridayRunning()
     ? [{ icon: Tag, text: 'Black Friday: 15% off all online brow courses, Nov 19 to 25' }]
     : []),
-  { icon: GraduationCap, text: 'Brow training waitlist for 2027 is now open' },
+  { icon: GraduationCap, text: 'In-person brow training is now open for February to March 2027' },
   { icon: CalendarCheck, text: 'Now booking appointments for December' },
 ]
 
