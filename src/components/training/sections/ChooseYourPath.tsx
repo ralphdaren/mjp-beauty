@@ -18,7 +18,7 @@ type ChooseYourPathProps = {
 function GstNote({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   return (
     <div className="relative mb-8 flex items-center gap-2">
-      <span className="text-[0.75rem] text-[#a0948a] tracking-wide">(gst included)</span>
+      <span className="text-[0.75rem] text-[#a0948a] tracking-wide">+ GST</span>
       <button
         onClick={(e) => {
           e.stopPropagation()
@@ -166,7 +166,7 @@ export default function ChooseYourPath({
                   <span className="text-[3rem] leading-none">{OPTION_CARDS[1].price}</span>
                   <span className="text-xl ml-2">CAD</span>
                 </div>
-                <p className="text-[0.75rem] mb-8">(gst included)</p>
+                <p className="text-[0.75rem] mb-8">+ GST</p>
                 <div className="h-px mb-8" />
                 <p className="text-base leading-relaxed">{OPTION_CARDS[1].description}</p>
                 <div className="mt-10 w-full py-3.5" aria-hidden="true" />

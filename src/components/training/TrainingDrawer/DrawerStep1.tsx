@@ -23,7 +23,7 @@ export default function DrawerStep1({
   return (
     <div>
       <div className="mb-5">
-        <p className="text-[10px] tracking-[0.2em] uppercase text-[#a0948a] mb-0.5">{selectedOption.price} CAD</p>
+        <p className="text-[10px] tracking-[0.2em] uppercase text-[#a0948a] mb-0.5">{selectedOption.price} CAD + GST</p>
         <h3 className="text-base font-semibold text-[#3d3530]">{selectedOption.title}</h3>
       </div>
 

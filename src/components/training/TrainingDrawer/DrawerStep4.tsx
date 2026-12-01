@@ -48,7 +48,7 @@ export default function DrawerStep4({
       <div className="bg-[#f6f2ec] rounded-2xl p-5 text-left space-y-4 mb-5">
         <div>
           <p className="text-[10px] uppercase tracking-[0.15em] text-[#a0948a] mb-0.5">Training</p>
-          <p className="text-sm font-medium text-[#3d3530]">{selectedOption.title} — {selectedOption.price} CAD</p>
+          <p className="text-sm font-medium text-[#3d3530]">{selectedOption.title} — {selectedOption.price} CAD + GST</p>
         </div>
         <div className="border-t border-[#e3e2de]" />
         <div className="flex gap-8">
