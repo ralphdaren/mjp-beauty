@@ -3,6 +3,7 @@ import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
+import { toPublicReviews } from './api/_reviews'
 
 // Dev stand-in for the /api/judgeme Vercel function — same path, so the app
 // code is identical in dev and production.
@@ -28,9 +29,9 @@ function judgemeDevPlugin(env: Record<string, string>): Plugin {
                 `https://api.judge.me/api/v1/reviews?shop_domain=${env.VITE_JUDGEME_SHOP_DOMAIN}&per_page=200`,
                 { headers: { 'X-Api-Token': env.JUDGEME_PRIVATE_TOKEN ?? '' } },
               )
-              const data = await upstream.json()
-              res.writeHead(upstream.status, { 'Content-Type': 'application/json' })
-              res.end(JSON.stringify(data))
+              const reviews = upstream.ok ? toPublicReviews(await upstream.json()) : []
+              res.writeHead(upstream.ok ? 200 : 502, { 'Content-Type': 'application/json' })
+              res.end(JSON.stringify({ reviews }))
             } catch {
               res.writeHead(500, { 'Content-Type': 'application/json' })
               res.end(JSON.stringify({ reviews: [] }))

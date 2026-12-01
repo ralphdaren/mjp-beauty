@@ -1,9 +1,10 @@
-// GET  /api/judgeme          — fetch reviews
+// GET  /api/judgeme          — fetch published reviews (public fields only)
 // POST /api/judgeme          — submit a review
 
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { enforceRateLimit, judgemeReadLimiter, judgemeWriteLimiter } from './_ratelimit.js'
 import { setCorsHeaders } from './_cors.js'
+import { toPublicReviews } from './_reviews.js'
 import { isValidEmail, isNonEmptyString, isOptionalString } from './_validate.js'
 
 const SHOP_DOMAIN = process.env.VITE_JUDGEME_SHOP_DOMAIN as string
@@ -29,8 +30,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         `https://api.judge.me/api/v1/reviews?shop_domain=${SHOP_DOMAIN}&per_page=${per_page}`,
         { headers: { 'X-Api-Token': API_TOKEN } },
       )
-      const data = await upstream.json()
-      return res.status(upstream.status).json(data)
+      if (!upstream.ok) return res.status(502).json({ reviews: [] })
+      return res.status(200).json({ reviews: toPublicReviews(await upstream.json()) })
     } catch {
       return res.status(500).json({ reviews: [] })
     }

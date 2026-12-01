@@ -4,9 +4,8 @@ export type JudgeMeReview = {
   body: string
   rating: number
   created_at: string
-  reviewer: { name: string; email?: string }
+  reviewer: { name: string }
   product_handle: string
-  verified_buyer: boolean
   published: boolean
   hidden: boolean
 }

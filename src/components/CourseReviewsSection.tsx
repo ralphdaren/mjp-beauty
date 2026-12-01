@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, useCallback } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useCallback } from 'react'
+import { flushSync } from 'react-dom'
 import { ChevronLeft, ChevronRight, Star, X } from 'lucide-react'
 import { getAllPublishedReviews, submitReview } from '@/lib/judgeme'
 import type { JudgeMeReview } from '@/lib/judgeme'
@@ -42,6 +43,55 @@ function formatDate(iso: string): string {
   } catch {
     return ''
   }
+}
+
+function ReviewBody({ text, author }: { text: string; author: string }) {
+  const [expanded, setExpanded] = useState(false)
+  const [overflows, setOverflows] = useState(false)
+  const bodyRef = useRef<HTMLParagraphElement>(null)
+  const bodyId = useId()
+
+  // Offer "Read more" only when the clamp really hides text at the current width
+  useLayoutEffect(() => {
+    const el = bodyRef.current
+    if (!el || expanded) return
+    const measure = () => setOverflows(el.scrollHeight > el.clientHeight + 1)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [text, expanded])
+
+  const toggle = () => {
+    flushSync(() => setExpanded(!expanded))
+    // Collapsing a long review would otherwise leave the reader further down the page
+    const el = bodyRef.current
+    if (expanded && el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' })
+  }
+
+  return (
+    <>
+      <p
+        ref={bodyRef}
+        id={bodyId}
+        className={`mt-3 text-[#5a5047] text-sm sm:text-base leading-relaxed max-w-2xl scroll-mt-48 ${expanded ? '' : 'line-clamp-5'}`}
+      >
+        {text}
+      </p>
+      {overflows && (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={expanded}
+          aria-controls={bodyId}
+          aria-label={`${expanded ? 'Read less' : 'Read more'} of the review by ${author}`}
+          className="mt-2 py-1.5 text-sm font-medium text-[#3d3028] underline underline-offset-[6px] decoration-[#b07b5a] hover:text-[#b07b5a] transition-colors duration-200"
+        >
+          {expanded ? 'Read less' : 'Read more'}
+        </button>
+      )}
+    </>
+  )
 }
 
 const inputClass =
@@ -283,9 +333,7 @@ export default function CourseReviewsSection({
                       {review.title}
                     </h3>
                   )}
-                  <p className="mt-3 text-[#5a5047] text-sm sm:text-base leading-relaxed max-w-2xl">
-                    {review.body}
-                  </p>
+                  <ReviewBody text={review.body} author={review.reviewer.name} />
                 </div>
               </div>
             ))}
