@@ -7,6 +7,7 @@ import { useServices } from '../hooks/useServices'
 import ClientEmailPopup from '../components/booking/ClientEmailPopup'
 import ServiceMenu from '../components/booking/ServiceMenu'
 import VideoModal from '../components/booking/VideoModal'
+import GiftCardBanner from '../components/booking/GiftCardBanner'
 import InstagramReels from '../components/InstagramReels'
 import SectionHeading from '../components/SectionHeading'
 import VisitSection from '../components/booking/VisitSection'
@@ -66,6 +67,8 @@ export default function BookAppointmentPage() {
           BOOKING_PAUSED ? setPausedOpen(true) : b.openDrawerWithItems([{ service, tier }])
         }
       />
+
+      <GiftCardBanner />
 
       <InstagramReels
         reels={REELS}

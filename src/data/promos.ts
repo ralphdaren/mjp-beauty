@@ -15,6 +15,13 @@ export const hasBlackFridayStarted = (now = new Date()) => now >= BLACK_FRIDAY.s
 export const isVipBonusShowing = (now = new Date()) =>
   BLACK_FRIDAY.vipBonusAvailable && hasBlackFridayStarted(now) && isBlackFridayRunning(now)
 
+// Square's gift card order page, linked from the booking page, the footer and the announcement bar.
+export const GIFT_CARD_URL = 'https://app.squareup.com/gift/MLCQWP6A9294N/order'
+
+// The holiday gift card message in the announcement bar turns off by itself on Jan 1. The other links stay all year.
+const HOLIDAY_GIFT_CARDS_END = new Date('2027-01-01T00:00:00-05:00')
+export const isHolidayGiftCardsRunning = (now = new Date()) => now < HOLIDAY_GIFT_CARDS_END
+
 // Time left until `target`, split for a countdown display. Clamps at zero once the target passes.
 export function countdownParts(target: Date, now = new Date()) {
   const total = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000))

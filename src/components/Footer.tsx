@@ -1,6 +1,7 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { SiFacebook, SiInstagram } from '@icons-pack/react-simple-icons'
 import logoWhite from '@/assets/brand-kit/logo-white.png'
+import { GIFT_CARD_URL } from '@/data/promos'
 
 export default function Footer() {
   const navigate = useNavigate()
@@ -59,6 +60,14 @@ export default function Footer() {
                 {label}
               </Link>
             ))}
+            <a
+              href={GIFT_CARD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-white/75 hover:text-white underline-offset-4 hover:underline transition-colors duration-200"
+            >
+              Gift Cards
+            </a>
           </nav>
         </div>
 
